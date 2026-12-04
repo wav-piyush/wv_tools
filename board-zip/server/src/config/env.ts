@@ -29,7 +29,9 @@ const envSchema = z.object({
    */
   CORS_ORIGIN: z
     .string()
-    .default("http://localhost:5173,http://127.0.0.1:5173"),
+    .default(
+      "http://localhost:5173,http://127.0.0.1:5173,https://board-zip.vercel.app,https://board-zipp.vercel.app",
+    ),
 });
 
 export type Env = z.infer<typeof envSchema>;
