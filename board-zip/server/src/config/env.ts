@@ -22,6 +22,14 @@ const envSchema = z.object({
   PINTEREST_ACCESS_TOKEN: z.string().trim().default(""),
   /** Extraction mode: auto picks api5 when a token is configured, else rss. */
   PINTEREST_PROVIDER: z.enum(["auto", "api5", "rss"]).default("auto"),
+  /**
+   * Comma-separated browser origins allowed to call the API cross-origin
+   * (CORS). Needed when the React dev server (or a separately hosted
+   * frontend) runs on a different origin than this API.
+   */
+  CORS_ORIGIN: z
+    .string()
+    .default("http://localhost:5173,http://127.0.0.1:5173"),
 });
 
 export type Env = z.infer<typeof envSchema>;
@@ -53,6 +61,10 @@ export const config = {
   selectionTtlMs: env.SELECTION_TTL_MS,
   pinterestAccessToken: env.PINTEREST_ACCESS_TOKEN,
   pinterestProvider: env.PINTEREST_PROVIDER,
+  /** Allowed browser origins for cross-origin (CORS) requests. */
+  corsOrigins: env.CORS_ORIGIN.split(",")
+    .map((origin) => origin.trim())
+    .filter(Boolean),
   /** Upper bound on concurrent in-memory selections. */
   maxSelections: 50,
 } as const;
