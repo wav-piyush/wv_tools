@@ -2,6 +2,8 @@
 
 A simple web app to paste a public Pinterest board URL, preview its pins, pick the ones you want, and download them together as a `.zip` file.
 
+Site link: https://board-zipp.vercel.app/
+
 ## How it works
 
 The project has two parts:
