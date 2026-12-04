@@ -1,0 +1,23 @@
+# Secrets — never bake access tokens into the image or build context.
+.env
+**/.env
+
+# Dependencies and build output are (re)created inside the image.
+node_modules
+**/node_modules
+dist
+**/dist
+
+# Runtime artifacts.
+temp
+**/temp
+
+# Dev-only files.
+tests
+**/tests
+scripts
+**/scripts
+*.log
+**/*.log
+.git
+**/.git
