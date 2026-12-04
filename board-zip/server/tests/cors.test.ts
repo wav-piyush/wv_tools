@@ -44,6 +44,20 @@ describe("CORS", () => {
     expect(res.headers["access-control-allow-origin"]).toBeUndefined();
   });
 
+  it.each(["https://board-zip.vercel.app", "https://board-zipp.vercel.app"])(
+    "allows the deployed Vercel frontend origin %s",
+    async (origin) => {
+      const res = await request(app)
+        .options("/api/board/extract")
+        .set("Origin", origin)
+        .set("Access-Control-Request-Method", "POST")
+        .set("Access-Control-Request-Headers", "content-type");
+
+      expect(res.status).toBe(204);
+      expect(res.headers["access-control-allow-origin"]).toBe(origin);
+    },
+  );
+
   it("still returns JSON 404 for unknown API routes after CORS handling", async () => {
     const res = await request(app)
       .get("/api/does-not-exist")
