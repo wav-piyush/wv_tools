@@ -6,6 +6,8 @@ import { rateLimit } from "express-rate-limit";
 import { errorHandler, notFoundHandler } from "./errors/error-handler.js";
 import { requestIdMiddleware } from "./utils/request-id.util.js";
 import { corsMiddleware } from "./utils/cors.util.js";
+import { securityHeaders } from "./utils/security-headers.util.js";
+import { clientRateLimitKey } from "./utils/client-ip.util.js";
 import { createBoardRoutes } from "./routes/board.routes.js";
 import { createDownloadRoutes } from "./routes/download.routes.js";
 import { config } from "./config/env.js";
@@ -25,6 +27,7 @@ const extractLimiter = rateLimit({
   limit: 30,
   standardHeaders: "draft-8",
   legacyHeaders: false,
+  keyGenerator: clientRateLimitKey,
   handler: (_req, res) => {
     res.status(429).json({
       success: false,
@@ -38,6 +41,7 @@ const downloadLimiter = rateLimit({
   limit: 10,
   standardHeaders: "draft-8",
   legacyHeaders: false,
+  keyGenerator: clientRateLimitKey,
   handler: (_req, res) => {
     res.status(429).json({
       success: false,
@@ -49,8 +53,13 @@ const downloadLimiter = rateLimit({
 export function createApp(deps: AppDeps = {}): Express {
   const app = express();
 
+  // Behind Cloudflare + Render's router; needed so req.ip / req.protocol
+  // reflect the client (X-Forwarded-*) instead of the proxy's address.
+  app.set("trust proxy", 1);
+
   app.disable("x-powered-by");
   app.use(requestIdMiddleware);
+  app.use(securityHeaders);
   app.use(corsMiddleware);
   app.use(express.json({ limit: "16kb" }));
 
