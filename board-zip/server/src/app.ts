@@ -5,6 +5,7 @@ import express, { type Express } from "express";
 import { rateLimit } from "express-rate-limit";
 import { errorHandler, notFoundHandler } from "./errors/error-handler.js";
 import { requestIdMiddleware } from "./utils/request-id.util.js";
+import { corsMiddleware } from "./utils/cors.util.js";
 import { createBoardRoutes } from "./routes/board.routes.js";
 import { createDownloadRoutes } from "./routes/download.routes.js";
 import { config } from "./config/env.js";
@@ -50,6 +51,7 @@ export function createApp(deps: AppDeps = {}): Express {
 
   app.disable("x-powered-by");
   app.use(requestIdMiddleware);
+  app.use(corsMiddleware);
   app.use(express.json({ limit: "16kb" }));
 
   app.get("/api/health", (_req, res) => {
