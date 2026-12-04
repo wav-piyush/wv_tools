@@ -88,6 +88,7 @@ cp .env.example .env
 | `SELECTION_TTL_MS` | `900000` | Lifetime of a download selection (15 min) |
 | `PINTEREST_PROVIDER` | `auto` | `auto` \| `api5` \| `rss` — see [modes](#two-extraction-modes) |
 | `PINTEREST_ACCESS_TOKEN` | *(empty)* | Optional API v5 token; enables full-board extraction |
+| `CORS_ORIGIN` | localhost + Vercel URLs | Comma-separated browser origins allowed to call the API cross-origin |
 
 All variables are validated with Zod at startup; invalid configuration aborts
 boot with a descriptive log line. `PINTEREST_PROVIDER=api5` without a token
