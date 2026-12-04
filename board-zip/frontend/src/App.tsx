@@ -1,6 +1,11 @@
 import { useState } from 'react'
 import './App.css'
 
+// Backend API origin — hardcoded on purpose (no .env).
+// Use '' instead to route through the Vite dev proxy to a local backend
+// on http://localhost:5000.
+const API_BASE = 'https://wv-tools.onrender.com'
+
 /* ---------- API types (mirror the backend contract) ---------- */
 
 interface Pin {
@@ -24,7 +29,7 @@ interface ExtractData {
 /* ---------- API helpers ---------- */
 
 async function extractBoard(boardUrl: string): Promise<ExtractData> {
-  const res = await fetch('/api/board/extract', {
+  const res = await fetch(`${API_BASE}/api/board/extract`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ boardUrl }),
@@ -41,7 +46,7 @@ async function extractBoard(boardUrl: string): Promise<ExtractData> {
 }
 
 async function downloadZip(selectionId: string, pinIds: string[]): Promise<void> {
-  const res = await fetch('/api/board/download', {
+  const res = await fetch(`${API_BASE}/api/board/download`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ selectionId, pinIds }),
